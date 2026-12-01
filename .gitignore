@@ -13,3 +13,6 @@ data/
 
 # Fitted models saved by predict.py (rebuilt from the local database)
 model/fitted/
+
+# Wage tables scraped by runs/wages.py (rebuild with: python -m runs.wages)
+runs/player_wages.csv

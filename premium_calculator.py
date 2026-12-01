@@ -131,19 +131,24 @@ def show(result):
 
 if __name__ == "__main__":
     # ---- Change these numbers to price a different player ----
-    result = premium(
-        age=27,
+    player = dict(
+        age=30,
         position="Defender",          # Midfielder, Defender, Attacker, Goalkeeper
         league="Premier League",      # Premier League, LaLiga, Serie A, Bundesliga, Ligue 1
         minutes_last_season=2500,
-        career_minutes=15000,
+        career_minutes=20000,
         prior_injuries=4,
         days_out_last_season=0,
         deferment=60,                 # days before the policy starts paying
         annual_wage=5_000_000,        # EUR
-        percent_covered=0.80,         # policy pays 80% of the wage while the player is out
+        percent_covered=0.70,         # policy pays X% of the wage while the player is out
         sum_insured=20_000_000,       # EUR paid if the career ends
-        loading=0.30,                 # 30% on top of expected cost
+        loading=0.10,                 # % on top of expected cost
     )
-    print("27-year-old Premier League defender:")
+    result = premium(**player)
+    p = player
+    print(f"{p['age']}-year-old {p['league']} {p['position'].lower()}, "
+          f"{p['minutes_last_season']:,} min last season, {p['prior_injuries']} prior injuries")
+    print(f"Policy: {p['percent_covered']:.0%} of EUR {p['annual_wage']:,.0f} wage after a {p['deferment']}-day deferment, "
+          f"EUR {p['sum_insured']:,.0f} career-ending cover, {p['loading']:.0%} loading")
     show(result)
