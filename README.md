@@ -57,9 +57,10 @@ Use `--deferment 90` to change the deferment period. Any input you leave out get
 ## Where to go next
 
 1. **[MODEL_SUMMARY.md](MODEL_SUMMARY.md)**: all results on one page (drivers, back-test tables, example quotes, deferment sensitivity).
-2. **[MODEL_EQUATIONS.md](MODEL_EQUATIONS.md)**: the three fitted equations with every predictor and coefficient, and how they combine.
-3. **[runs/pricing_model.ipynb](runs/pricing_model.ipynb)**: the season back-test that the headline numbers come from.
-4. The three components:
+2. **[CLUB_PROFITABILITY.md](CLUB_PROFITABILITY.md)**: insuring Real Madrid, Dortmund, Roma and Lazio as the insurer (profit, loss ratio, chance of a losing season).
+3. **[MODEL_EQUATIONS.md](MODEL_EQUATIONS.md)**: the three fitted equations with every predictor and coefficient, and how they combine.
+4. **[runs/pricing_model.ipynb](runs/pricing_model.ipynb)**: the season back-test that the headline numbers come from.
+5. The three components:
    - [runs/frequency_model.ipynb](runs/frequency_model.ipynb): how many injuries per season,
    - [runs/severity_models.ipynb](runs/severity_models.ipynb): how long an injury lasts,
    - [runs/career_ending_model.ipynb](runs/career_ending_model.ipynb): whether an injury ends a career.
@@ -119,6 +120,7 @@ The code connects to `mysql+pymysql://root@localhost/sports_injury`. Set `SPORTS
 |---|---|
 | [MODEL_SUMMARY.md](MODEL_SUMMARY.md) | Full results. |
 | [MODEL_EQUATIONS.md](MODEL_EQUATIONS.md) | The fitted equations and coefficient tables. |
+| [CLUB_PROFITABILITY.md](CLUB_PROFITABILITY.md) | Results of insuring four clubs, from the insurer's side. |
 | **model/** | |
 | [model/frequency.py](model/frequency.py) | Negative binomial GLM: expected injuries per season. |
 | [model/severity.py](model/severity.py) | Tiered gamma GLM: days out per injury. |
@@ -134,6 +136,8 @@ The code connects to `mysql+pymysql://root@localhost/sports_injury`. Set `SPORTS
 | [runs/make_figures.py](runs/make_figures.py) | Regenerates [runs/figures/](runs/figures/). |
 | [runs/club_premiums.py](runs/club_premiums.py) | Compares club insurance premiums with the modelled loss of their squads: realized and expected, implied deductible and loading, insured-player rules. |
 | [runs/club_policy_sim.py](runs/club_policy_sim.py) | Simulates deductible policies: the club's average and worst-year cost against the insurer's profit. |
+| [runs/club_profitability.py](runs/club_profitability.py) | Insurer's view of four clubs: model-priced premium vs realized payout, simulated losing-season risk, deductible and loading sensitivity. |
+| [runs/wages.py](runs/wages.py) | Scrapes player wages from SalarySport into `runs/player_wages.csv`. |
 | [runs/club_financials.csv](runs/club_financials.csv) | Gross payroll and total insurance premium per club and season (input to the two scripts above). |
 | [runs/example_players.csv](runs/example_players.csv), [runs/example_injuries.csv](runs/example_injuries.csv) | Example inputs for `--csv`. |
 | **database/** | |
