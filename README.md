@@ -8,6 +8,15 @@ The probabilistic part of an injury insurance pricing model for professional soc
 
 All three come from simple GLMs (negative binomial, gamma, logistic) fitted on Transfermarkt data, and they are back-tested on players held out of fitting.
 
+## What the data looks like
+
+| Player | Club | Season | Injury (as recorded) | Body part | Out from | Back on | Days missed | Games missed | Age | Position |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Julian Brandt | Dortmund | 22/23 | influenza | Illness | 2022-09-19 | 2022-09-27 | 9 | 2 | 26.4 | Midfield |
+| Paulo Dybala | Roma | 23/24 | Hamstring muscle injury | Hamstring | 2023-12-10 | 2023-12-27 | 18 | 4 | 30.1 | Attack |
+| Fikayo Tomori | AC Milan | 23/24 | Hamstring muscle injury | Hamstring | 2023-12-23 | 2024-02-26 | 66 | 13 | 26.0 | Defender |
+| Thibaut Courtois | Real Madrid | 23/24 | Cruciate ligament tear | Knee | 2023-08-10 | 2024-03-31 | 235 | 50 | 31.2 | Goalkeeper |
+
 ## Headline results
 
 Season back-test on 6,086 held-out big-five player-seasons (Premier League, LaLiga, Serie A, Bundesliga, Ligue 1; 2015/16 to 2024/25). All models are fit on training players only.
